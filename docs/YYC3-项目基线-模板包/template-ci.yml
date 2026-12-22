@@ -1,0 +1,101 @@
+# YYC³ 项目 CI 模板（复制为 .github/workflows/ci.yml）
+# 基于 YYC3-Music-Player-APP 全绿实践沉淀。使用前替换：
+#   - 覆盖率门禁：确认 vitest.config.ts 已含 coverage.thresholds
+#   - 浏览器测试：项目无 Playwright 时删除整个 browser-test job
+#   - pnpm 版本：package.json 必须含 "packageManager": "pnpm@10.27.0"
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Type check · Unit tests · Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Type check
+        run: pnpm exec tsc --noEmit
+
+      - name: Unit tests with coverage gate
+        run: pnpm run test:coverage
+
+      - name: Production build
+        run: pnpm run build
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist
+          retention-days: 7
+          if-no-files-found: error
+
+  # 测试直接 import "/src/*.ts" 源码模块的项目必须用 dev server，
+  # 不能用 preview（生产构建无 /src）。就绪探针探测真实源码路径。
+  browser-test:
+    name: Browser tests (Playwright · Chromium)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install Chromium
+        run: pnpm exec playwright install chromium --with-deps
+
+      - name: Build
+        run: pnpm run build
+
+      - name: Start dev server
+        env:
+          PORT: "3000"
+        run: |
+          pnpm exec vite &
+          for i in $(seq 1 60); do
+            if curl -sf http://localhost:3000 >/dev/null; then echo "server ready"; exit 0; fi
+            sleep 1
+          done
+          echo "server failed to start" && exit 1
+
+      - name: Browser tests
+        env:
+          AURA_TEST_URL: http://localhost:3000
+        run: pnpm run test:browser
+
+      - name: Upload Playwright report on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report
+          retention-days: 7
+          if-no-files-found: ignore

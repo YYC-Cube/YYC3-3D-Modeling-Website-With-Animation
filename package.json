@@ -1,5 +1,5 @@
 {
-  "name": "@figma/my-make-file",
+  "name": "yyc3-3d-modeling-website-with-animation",
   "private": true,
   "version": "0.0.1",
   "type": "module",
@@ -7,7 +7,8 @@
     "build": "vite build --config vite.figma.config.ts",
     "dev": "vite --config vite.figma.config.ts",
     "preview": "vite preview --config vite.figma.config.ts",
-    "format": "oxfmt"
+    "format": "oxfmt",
+    "test": "vitest run"
   },
   "dependencies": {
     "@emotion/react": "11.14.0",
@@ -77,10 +78,11 @@
     "tailwindcss": "4.1.12",
     "vite": "6.4.6",
     "@types/node": "^22.0.0",
-    "@types/react": "^19.0.0",
-    "@types/react-dom": "^19.0.0",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
     "oxfmt": "^0.2.0",
-    "typescript": "^5.7.0"
+    "typescript": "^5.7.0",
+    "vitest": "5.0.3"
   },
   "peerDependencies": {
     "react": "18.3.1",
@@ -96,7 +98,25 @@
   },
   "pnpm": {
     "overrides": {
-      "vite": "6.4.6"
+      "vite": "6.4.6",
+      "@babel/core": ">=7.29.6",
+      "baseline-browser-mapping": ">=2.11.0",
+      "browserslist": ">=4.28.7",
+      "cross-spawn@>=7.0.0 <7.1.1": ">=7.1.1",
+      "fflate": ">=0.6.11",
+      "lodash": ">=4.18.0",
+      "nanoid": ">=3.3.18",
+      "picomatch": ">=4.0.4",
+      "postcss": ">=8.5.23",
+      "react-router": ">=7.18.5",
+      "rollup": ">=4.59.0",
+      "semver@>=6.0.0 <6.3.2": ">=6.3.2",
+      "source-map-js": ">=1.2.2",
+      "tar": ">=8.0.2",
+      "uuid": ">=11.1.1",
+      "yaml": ">=1.10.3",
+      "lodash.pick": "npm:lodash@>=4.18.0"
     }
-  }
+  },
+  "packageManager": "pnpm@10.27.0"
 }
