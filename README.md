@@ -20,6 +20,7 @@
 [![Contributing](https://img.shields.io/badge/contributions-welcome-orange)](CONTRIBUTING.md)
 [![Code of Conduct](https://img.shields.io/badge/code_of_conduct-required-red)](CODE_OF_CONDUCT.md)
 [![Security Policy](https://img.shields.io/badge/security-policy-blueviolet)](SECURITY.md)
+[![Coverage](https://img.shields.io/badge/coverage-65%25-green)](./vitest.config.ts) <!-- yyc3:coverage-badge -->
 
 浏览器端 3D 建模与动画工作站：建模、雕刻、动画三种模式一体，内嵌 React Three Fiber 实时 3D 视口、骨骼绑定与关键帧时间轴。基于 React 18 + Vite 6 + Tailwind CSS 4 + three.js，纯本地运行。Developed by **YYC³ Team** · YYC³ (YanYuCloudCube™).
 
