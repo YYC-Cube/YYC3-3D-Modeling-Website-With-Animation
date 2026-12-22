@@ -59,6 +59,17 @@ export default defineConfig(async (env) =>
     build: {
       sourcemap: env.mode === 'development' ? 'inline' : false,
       minify: env.mode !== 'development',
+      rollupOptions: {
+        output: {
+          manualChunks(id) {
+            if (id.includes('/node_modules/three-stdlib/')) return 'three-extras'
+            if (id.includes('/node_modules/@react-three/')) return 'three-extras'
+            if (id.includes('/node_modules/three/')) return 'three'
+            if (id.includes('/node_modules/react/') || id.includes('/node_modules/react-dom/') || id.includes('/node_modules/scheduler/')) return 'react'
+            return undefined
+          },
+        },
+      },
     },
     plugins: [
       figmaSourcePathResolver(),
