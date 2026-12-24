@@ -130,6 +130,9 @@ importers:
       '@types/three':
         specifier: 0.169.0
         version: 0.169.0
+      '@yyc3/i18n-core':
+        specifier: 3.6.1
+        version: 3.6.1
       canvas-confetti:
         specifier: 1.9.4
         version: 1.9.4
@@ -1821,6 +1824,15 @@ packages:
 
   '@webgpu/types@0.1.74':
     resolution: {integrity: sha512-lgiI4hbuLcI9unnm2cL/tvCaQU45dp0xcLWJh5uB/9MBGvIA4F8XIk7nSiBeg+K4xWGYwgZKn80LmERI5CxoTA==}
+
+  '@yyc3/i18n-core@3.6.1':
+    resolution: {integrity: sha512-rywlXBlqmzrmNO7uVe8YFEIRIxjeFLi+wuvgI3RfbO/yqhYZ129VfSDo+Hchz5F5AZAY7qIMDJnKEwaZz6xvrw==}
+    engines: {node: '>=20.19.0'}
+    peerDependencies:
+      lit: ^3.0.0
+    peerDependenciesMeta:
+      lit:
+        optional: true
 
   aria-hidden@1.2.6:
     resolution: {integrity: sha512-ik3ZgC9dY/lYVVM++OISsaYDeg1tb0VtP5uL3ouh1koGOaUMDPpbFIei4JkFimWUFPn90sbMNMXQAIVOlnYKJA==}
@@ -4402,6 +4414,8 @@ snapshots:
   '@vitest/spy@5.0.3': {}
 
   '@webgpu/types@0.1.74': {}
+
+  '@yyc3/i18n-core@3.6.1': {}
 
   aria-hidden@1.2.6:
     dependencies:
