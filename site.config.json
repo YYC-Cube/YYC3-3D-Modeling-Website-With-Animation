@@ -1,10 +1,15 @@
 {
-  "description": "Create stunning 3D models and animations effortlessly with this intuitive platform, designed for artists and designers to bring their visions to life.",
+  "description": "面向创作者的 3D 建模、雕刻、骨骼绑定与动画制作平台，支持模型预览与实时调整。",
   "robots": {
     "index": false
   },
   "accessibility": {
     "addBypassLinks": false,
     "ignoreReducedMotion": false
+  },
+  "title": "YYC³ 3D 建模与动画工作站",
+  "language": "zh-CN",
+  "icons": {
+    "icon": "/yyc3-icons/favicon/favicon.ico"
   }
 }
